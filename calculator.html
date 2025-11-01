@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 2 — Calculator | CodeAlpha</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #141e30, #243b55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .calculator {
+      background: #1e293b;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      width: 320px;
+    }
+    .display {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 2rem;
+      padding: 20px;
+      text-align: right;
+      margin-bottom: 20px;
+      word-wrap: break-word;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    .operator {
+      background-color: #06b6d4;
+      color: #062027;
+    }
+    .equal {
+      background-color: #16a34a;
+      color: white;
+      grid-column: span 2;
+    }
+    .clear {
+      background-color: #dc2626;
+      color: white;
+    }
+    .num {
+      background-color: #334155;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear">C</button>
+      <button class="operator">/</button>
+      <button class="operator">*</button>
+      <button class="operator">-</button>
+
+      <button class="num">7</button>
+      <button class="num">8</button>
+      <button class="num">9</button>
+      <button class="operator">+</button>
+
+      <button class="num">4</button>
+      <button class="num">5</button>
+      <button class="num">6</button>
+      <button class="equal">=</button>
+
+      <button class="num">1</button>
+      <button class="num">2</button>
+      <button class="num">3</button>
+      <button class="num">0</button>
+
+      <button class="num">.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("button");
+    let currentInput = "";
+    let resetNext = false;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const value = btn.textContent;
+
+        if (btn.classList.contains("clear")) {
+          currentInput = "";
+          display.textContent = "0";
+          return;
+        }
+
+        if (value === "=") {
+          try {
+            currentInput = eval(currentInput).toString();
+            display.textContent = currentInput;
+            resetNext = true;
+          } catch {
+            display.textContent = "Error";
+            currentInput = "";
+          }
+          return;
+        }
+
+        if (resetNext && /[0-9.]/.test(value)) {
+          currentInput = value;
+          resetNext = false;
+        } else {
+          currentInput += value;
+        }
+
+        display.textContent = currentInput;
+      });
+    });
+  </script>
+</body>
+</html>
